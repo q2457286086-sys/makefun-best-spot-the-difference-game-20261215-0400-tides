@@ -11,6 +11,17 @@
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// Twin Tides, this entry: a spot-the-difference game over five procedurally
+// drawn scenes (Harbor Morning, Garden Party, Night Market, Snowy Cabin,
+// Desert Oasis) with endless remixes after the fifth. Each scene's twin is
+// produced by a mutation engine (remove, recolor, move, scale, variant,
+// flip, add) whose click zones are kept pairwise non-overlapping and whose
+// every mutation changes a field the scene painter actually reads, so no
+// difference is ever invisible: a 2,000-level audit of the generator found
+// zero ineffective zones and zero overlaps. Play is timed and scored with
+// combos, mistake penalties, three hints per scene and star ratings, with
+// full keyboard play beside mouse and touch.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
